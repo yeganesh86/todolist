@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        To do task:   
+        <input id="task"type="text" placeholder="type task deatils here">
+        <button onclick="add();">Add</button>
+    </div>
+    <div>
+        <ul id="tasks">
+            
+        </ul>
+    </div>
+    <script>
+        const tasks=['Task1'];
+        function showList(){
+            let list='';
+            for (let i = 0; i < tasks.length; i++) {
+                const element = tasks[i];
+                list+=`<li>${element}<button onclick="removeTask(${i})">X</button></li>`;
+            }
+            document.getElementById('tasks').innerHTML=list;
+           
+        }
+        function add(){
+            const task=document.getElementById('task').value;
+            tasks.push(task);
+            document.getElementById('task').value='';
+            showList();
+        }
+        function removeTask(index) {
+        tasks.splice(index, 1);   //حذف یکی از ایتم های لیست 
+        showList();
+    }
+
+        
+        showList();
+
+
+    </script>
+</body>
+</html>
